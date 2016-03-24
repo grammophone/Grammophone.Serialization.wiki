@@ -10,9 +10,19 @@ This library,  [also available via Nuget](https://www.nuget.org/packages/Gramma.
   * [`OptionalFieldAttribute`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.optionalfieldattribute(v=vs.100).aspx) 
   * [`OnSerializingAttribute`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.onserializingattribute(v=vs.100).aspx)
   * [`OnSerializedAttribute`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.onserializedattribute(v=vs.100).aspx)
-  * OnDeserializingAttribute 
-  * OnDeserializedAttribute 
-  * ISerializable 
-  * IDeserializationCallback 
-  * IObjectReference 
-  * ISerializationSurrogate 
+  * [`OnDeserializingAttribute`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.ondeserializingattribute(v=vs.100).aspx)
+  * [`OnDeserializedAttribute`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.ondeserializedattribute(v=vs.100).aspx)
+  * [`ISerializable`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializable(v=vs.100).aspx)
+  * [`IDeserializationCallback`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.ideserializationcallback(v=vs.100).aspx)
+  * [`IObjectReference`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iobjectreference(v=vs.100).aspx)
+  * [`ISerializationSurrogate`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate(v=vs.100).aspx)
+
+The significant performance gain comes at the cost of not supporting a very specific scenario:
+
+*During deserialization, if a registered [`ISerializationSurrogate`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate(v=vs.100).aspx) returns 
+in method [`SetObjectData`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate.setobjectdata(v=vs.100).aspx) a (non-null) different object 
+than the one supplied to populate, then the data supplied 
+in the [`SerializationInfo`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.serializationinfo(v=vs.100).aspx) must not recursively cause 
+a deserialization cycle up to the new object. 
+A cycle is allowed though if it is established outside the deserialized objects. 
+In particular, cycles formed by associations created by other surrogates are allowed.*
