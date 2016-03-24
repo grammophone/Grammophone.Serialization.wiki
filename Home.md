@@ -5,15 +5,14 @@ This library,  [also available via Nuget](https://www.nuget.org/packages/Gramma.
 3. Serialization streams typically have smaller size compared to the ones produced by BinaryFormatter and they are not compatible. 
 4. Serialization streams are portable between 32 bit and 64 bit applications. 
 5. Relies on the standards. As a consequence, existing serializable classes, like those in the .NET base class library, need no change. Specifically, it supports: 
-  * SerializableAttribute 
-  * NonSerializedAttribute 
-  * OptionalFieldAttribute 
-  * OnSerializingAttribute 
-  * OnSerializedAttribute 
-  * OnDeserializingAttribute 
-  * OnDeserializedAttribute 
-  * ISerializable 
-  * IDeserializationCallback 
-  * IObjectReference 
-  * ISerializationSurrogate 
-
+ * SerializableAttribute 
+ * NonSerializedAttribute 
+ * OptionalFieldAttribute 
+ * OnSerializingAttribute 
+ * OnSerializedAttribute 
+ * OnDeserializingAttribute 
+ * OnDeserializedAttribute 
+ * ISerializable 
+ * IDeserializationCallback 
+ * IObjectReference 
+ * ISerializationSurrogate 
