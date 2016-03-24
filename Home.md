@@ -19,7 +19,7 @@ This library,  [also available via Nuget](https://www.nuget.org/packages/Gramma.
 
 The significant performance gain comes at the cost of not supporting a very specific scenario:
 
-*During deserialization, if a registered [`ISerializationSurrogate`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate(v=vs.100).aspx) returns 
+  *During deserialization, if a registered [`ISerializationSurrogate`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate(v=vs.100).aspx) returns 
 in method [`SetObjectData`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iserializationsurrogate.setobjectdata(v=vs.100).aspx) a (non-null) different object 
 than the one supplied to populate, then the data supplied 
 in the [`SerializationInfo`](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.serializationinfo(v=vs.100).aspx) must not recursively cause 
