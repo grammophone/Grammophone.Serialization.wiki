@@ -1,0 +1,1 @@
+This library,  [also available via Nuget](https://www.nuget.org/packages/Gramma.Serialization/), provides the `FastBinaryFormatter` class, an [IFormatter](http://msdn.microsoft.com/en-us/library/system.runtime.serialization.iformatter(v=vs.100).aspx) implementation as a replacement for the standard  BinaryFormatter for serialization purposes. It has the following features:
