@@ -8,7 +8,10 @@ var formatter = new FastBinaryFormatter();
 // If required, define surragate selectors.
 var surrogateSelector = new SurrogateSelector();
 
-surrogateSelector.AddSurrogate(typeof(Genre), new StreamingContext(), new GenreSerializationSurrogate());
+surrogateSelector.AddSurrogate(
+	typeof(Genre),
+	new StreamingContext(),
+	new GenreSerializationSurrogate());
 
 formatter.SurrogateSelector.ChainSelector(surrogateSelector);
 
